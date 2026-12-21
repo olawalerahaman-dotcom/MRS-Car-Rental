@@ -5,8 +5,29 @@ const supabaseAdmin = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
 );
 
-const SQUAD_SECRET_KEY = Deno.env.get("SQUAD_SECRET_KEY");
-const SQUAD_BASE_URL = (Deno.env.get("SQUAD_BASE_URL") ?? "https://api-d.squadco.com").replace(/\/$/, "");
+
+const SQUAD_ENV = (Deno.env.get("SQUAD_ENV") ?? "sandbox")
+  .trim()
+  .toLowerCase();
+
+if (SQUAD_ENV !== "sandbox" && SQUAD_ENV !== "production") {
+  throw new Error("Invalid SQUAD_ENV. Use sandbox or production.");
+}
+
+const IS_PRODUCTION = SQUAD_ENV === "production";
+
+const SQUAD_SECRET_KEY = Deno.env.get(
+  IS_PRODUCTION ? "SQUAD_PROD_SECRET_KEY" : "SQUAD_SECRET_KEY"
+);
+
+const SQUAD_BASE_URL = (
+  Deno.env.get(
+    IS_PRODUCTION ? "SQUAD_PROD_BASE_URL" : "SQUAD_BASE_URL"
+  ) ??
+  (IS_PRODUCTION
+    ? "https://api-d.squadco.com"
+    : "https://sandbox-api-d.squadco.com")
+).replace(/\/+$/, "");
 
 /** HMAC SHA512 hex (uppercase) of the raw request body, per Squad signature validation docs. */
 async function hmacSha512Hex(secret: string, body: string): Promise<string> {
