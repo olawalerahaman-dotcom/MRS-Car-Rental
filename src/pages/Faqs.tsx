@@ -75,7 +75,7 @@ const faqData = [
       },
       {
         question: 'Can you handle group transportation for events?',
-        answer: 'Absolutely! We have Hiace (14 seats) and Coaster (30+ seats) buses perfect for group transportation, weddings, corporate events, and tours.',
+        answer: 'Absolutely! MRS offers Toyota Hiace (14 seats) and Toyota Coaster (25 seats) options for group transportation, weddings, corporate events, and tours.',
       },
       {
         question: 'Do you provide wedding car decoration?',
@@ -147,70 +147,69 @@ export default function Faqs() {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       {/* Hero Section */}
-      <section className="py-20 bg-luxury-navy text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Car Hire & Rental <span className="text-luxury-gold">FAQs</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
-              Find answers to common questions about our car hire service in Lagos and Abuja
-            </p>
+      <section className="bg-secondary px-4 py-16 text-secondary-foreground sm:px-6 sm:py-24 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="max-w-3xl">
+            <p className="site-kicker mb-4">Helpful information</p>
+            <h1 className="font-display text-5xl leading-tight sm:text-6xl">Frequently asked questions.</h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-secondary-foreground/70 sm:text-lg">Find answers about booking, payments and travel with MRS Car Rental.</p>
           </div>
         </div>
       </section>
 
       {/* FAQ Content */}
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="w-16 h-16 bg-luxury-gold/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <HelpCircle className="h-8 w-8 text-luxury-gold" />
+      <section className="bg-background px-4 py-16 sm:px-6 sm:py-24 lg:px-10">
+        <div className="mx-auto max-w-4xl">
+          <div className="mb-12 text-center sm:mb-16">
+            <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-primary">
+              <HelpCircle className="h-6 w-6" />
             </div>
-            <h2 className="text-3xl font-bold text-luxury-navy mb-4">
+            <h2 className="mb-4 font-display text-3xl font-semibold text-foreground sm:text-4xl">
               How can we help you?
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-sm leading-7 text-muted-foreground sm:text-base">
               Browse through our comprehensive FAQ sections or contact us directly 
               if you can't find what you're looking for.
             </p>
           </div>
 
           {/* FAQ Accordion */}
-          <div className="space-y-8">
+          <div className="space-y-5">
             {faqData.map((category, categoryIndex) => (
-              <div key={categoryIndex} className="bg-white rounded-xl shadow-card overflow-hidden">
-                <div className="bg-luxury-cream px-6 py-4 border-b border-luxury-gold/20">
-                  <h3 className="text-xl font-bold text-luxury-navy">
+              <div key={categoryIndex} className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card">
+                <div className="border-b border-border bg-muted px-5 py-4 sm:px-6">
+                  <h3 className="font-display text-xl font-semibold text-foreground">
                     {category.category}
                   </h3>
                 </div>
                 
-                <div className="divide-y divide-gray-100">
+                <div className="divide-y divide-border/70">
                   {category.questions.map((item, questionIndex) => {
                     const isOpen = openItems[`${categoryIndex}-${questionIndex}`];
                     
                     return (
-                      <div key={questionIndex} className="p-6">
+                      <div key={questionIndex} className="p-5 sm:p-6">
                         <button
                           onClick={() => toggleItem(categoryIndex, questionIndex)}
-                          className="w-full flex items-center justify-between text-left group"
+                          className="focus-ring flex min-h-11 w-full items-center justify-between gap-4 rounded-lg text-left group"
+                          aria-expanded={isOpen}
+                          aria-controls={`faq-answer-${categoryIndex}-${questionIndex}`}
                         >
-                          <h4 className="text-lg font-semibold text-luxury-navy group-hover:text-luxury-gold transition-colors pr-4">
+                          <h4 className="font-semibold text-foreground transition-colors group-hover:text-primary sm:text-lg">
                             {item.question}
                           </h4>
                           <div className="flex-shrink-0">
                             {isOpen ? (
-                              <ChevronUp className="h-5 w-5 text-luxury-gold" />
+                              <ChevronUp className="h-5 w-5 text-primary" />
                             ) : (
-                              <ChevronDown className="h-5 w-5 text-gray-400 group-hover:text-luxury-gold transition-colors" />
+                              <ChevronDown className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-primary" />
                             )}
                           </div>
                         </button>
                         
                         {isOpen && (
-                          <div className="mt-4 pt-4 border-t border-gray-100">
-                            <p className="text-gray-600 leading-relaxed">
+                          <div id={`faq-answer-${categoryIndex}-${questionIndex}`} className="mt-4 border-t border-border pt-4">
+                            <p className="text-sm leading-7 text-muted-foreground sm:text-base">
                               {item.answer}
                             </p>
                           </div>
@@ -224,12 +223,12 @@ export default function Faqs() {
           </div>
 
           {/* Contact Section */}
-          <div className="mt-16 text-center">
-            <div className="bg-luxury-cream rounded-xl p-8">
-              <h3 className="text-2xl font-bold text-luxury-navy mb-4">
+          <div className="mt-14 text-center">
+            <div className="rounded-3xl border border-border/70 bg-muted p-6 sm:p-8">
+              <h3 className="mb-4 font-display text-2xl font-semibold text-foreground">
                 Still have questions?
               </h3>
-              <p className="text-gray-600 mb-6">
+              <p className="mb-6 text-sm leading-7 text-muted-foreground sm:text-base">
                 Can't find the answer you're looking for? Our friendly customer 
                 service team is here to help.
               </p>
@@ -261,26 +260,20 @@ export default function Faqs() {
       </section>
 
       {/* Quick Actions */}
-      <section className="py-20 bg-luxury-navy text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6">
+      <section className="bg-secondary px-4 py-16 text-secondary-foreground sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="mb-6 font-display text-4xl sm:text-5xl">
             Ready to Book Your Car Hire?
           </h2>
-          <p className="text-xl mb-8 text-gray-300">
+          <p className="mb-8 text-base leading-7 text-secondary-foreground/70 sm:text-lg">
             Now that you have all the information, book your car rental in Lagos and Abuja 
             with our premium chauffeur-driven service.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/"
-              className="btn-primary"
-            >
+            <a href="/#booking-form" className="btn-primary">
               Book Online Now
             </a>
-            <a
-              href="/inventory"
-              className="btn-secondary"
-            >
+            <a href="/inventory" className="btn-secondary btn-secondary-on-dark">
               View Our Fleet
             </a>
           </div>

@@ -228,7 +228,7 @@ export default function Home() {
                       alt={slide.imageAlt}
                       className={`absolute inset-0 h-full w-full object-contain p-3 transition-all duration-700 sm:p-6 ${index === activeSlide ? 'scale-100 opacity-100' : 'scale-[0.98] opacity-0'}`}
                       aria-hidden={index !== activeSlide}
-                      loading={index === 0 ? 'eager' : 'lazy'}
+                      loading="eager"
                     />
                   ))}
                   <span className="absolute bottom-4 left-4 rounded-full border border-border/60 bg-card/90 px-3 py-1.5 text-xs font-semibold text-foreground backdrop-blur sm:bottom-6 sm:left-6">{currentSlide.years}</span>
@@ -288,7 +288,7 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {fleetData.map((vehicle) => (
               <div key={vehicle.id}>
-                <FleetCard image={vehicle.image} title={vehicle.title} description={vehicle.description} features={vehicle.features} seats={vehicle.seats} onBookNow={() => scrollToBookingForm(vehicle.bookingType)} />
+                <FleetCard image={vehicle.image} title={vehicle.title} description={vehicle.description} features={vehicle.features} seats={vehicle.seats} years={vehicle.years} onBookNow={() => scrollToBookingForm(vehicle.bookingType)} />
               </div>
             ))}
           </div>

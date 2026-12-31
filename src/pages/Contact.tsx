@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, MessageCircle, Send, CheckCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, MessageCircle, Send, CheckCircle, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { toast } from '@/hooks/use-toast';
 import Seo from '@/components/Seo';
 
@@ -76,40 +77,38 @@ export default function Contact() {
         path="/contact"
       />
       {/* Hero Section */}
-      <section className="py-20 bg-luxury-navy text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Contact <span className="text-luxury-gold">MRS Car Rental</span> – Car Hire in Lagos & Abuja
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
-              Get in touch for car hire bookings, inquiries, or questions 
-              about our car rental services in Lagos and Abuja
-            </p>
+      <section className="bg-secondary px-4 py-16 text-secondary-foreground sm:px-6 sm:py-24 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="max-w-3xl">
+            <p className="site-kicker mb-4">We’re here to help</p>
+            <h1 className="font-display text-5xl leading-tight sm:text-6xl">Let’s make your next journey simple.</h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-secondary-foreground/70 sm:text-lg">Talk with MRS about bookings, vehicle options or the details of your trip across Lagos and Abuja.</p>
+            <a href="tel:+2348026149390" className="btn-primary mt-8">Call MRS <ArrowRight className="h-4 w-4" /></a>
           </div>
         </div>
       </section>
 
       {/* Contact Information & Form */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <section className="bg-background px-4 py-16 sm:px-6 sm:py-24 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
             {/* Contact Information */}
             <div>
-              <h2 className="text-3xl font-bold text-luxury-navy mb-8">
-                Get in Touch
+              <p className="site-kicker mb-3">Contact MRS</p>
+              <h2 className="font-display text-4xl font-semibold text-foreground mb-8">
+                We’d love to hear from you.
               </h2>
               
-              <div className="space-y-8">
+              <div className="space-y-5">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-luxury-gold/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <MapPin className="h-6 w-6 text-luxury-gold" />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
+                    <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-luxury-navy mb-2">
+                    <h3 className="mb-2 font-semibold text-foreground">
                       Our Location
                     </h3>
-                    <p className="text-gray-600">
+                    <p className="text-sm leading-6 text-muted-foreground">
                       2 Akin Adesola Street<br />
                       Victoria Island, Lagos<br />
                       Lagos 101241, Nigeria
@@ -118,23 +117,23 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-luxury-gold/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Phone className="h-6 w-6 text-luxury-gold" />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
+                    <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-luxury-navy mb-2">
+                    <h3 className="mb-2 font-semibold text-foreground">
                       Phone Numbers
                     </h3>
                     <div className="space-y-1">
                       <a
                         href="tel:+2348026149390"
-                        className="block text-gray-600 hover:text-luxury-gold transition-colors"
+                        className="block text-sm text-muted-foreground transition-colors hover:text-primary"
                       >
                         +234 802 614 9390
                       </a>
                       <a
                         href="tel:+2348033647423"
-                        className="block text-gray-600 hover:text-luxury-gold transition-colors"
+                        className="block text-sm text-muted-foreground transition-colors hover:text-primary"
                       >
                         +234 803 364 7423
                       </a>
@@ -143,16 +142,16 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-luxury-gold/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Mail className="h-6 w-6 text-luxury-gold" />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
+                    <Mail className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-luxury-navy mb-2">
+                    <h3 className="mb-2 font-semibold text-foreground">
                       Email Address
                     </h3>
                     <a
                       href="mailto:info@mrscarrental.com"
-                      className="text-gray-600 hover:text-luxury-gold transition-colors"
+                      className="text-sm text-muted-foreground transition-colors hover:text-primary"
                     >
                       info@mrscarrental.com
                     </a>
@@ -160,14 +159,14 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-luxury-gold/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Clock className="h-6 w-6 text-luxury-gold" />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
+                    <Clock className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-luxury-navy mb-2">
+                    <h3 className="mb-2 font-semibold text-foreground">
                       Operating Hours
                     </h3>
-                    <p className="text-gray-600">
+                    <p className="text-sm leading-6 text-muted-foreground">
                       24 hours a day<br />
                       7 days a week<br />
                       365 days a year
@@ -177,8 +176,8 @@ export default function Contact() {
               </div>
 
               {/* Quick Actions */}
-              <div className="mt-8 p-6 bg-luxury-cream rounded-xl">
-                <h3 className="text-lg font-semibold text-luxury-navy mb-4">
+              <div className="mt-7 rounded-2xl border border-border/70 bg-card p-5 shadow-card">
+                <h3 className="mb-4 font-semibold text-foreground">
                   Quick Actions
                 </h3>
                 <div className="flex flex-col sm:flex-row gap-3">
@@ -191,27 +190,24 @@ export default function Contact() {
                     <MessageCircle className="h-5 w-5" />
                     WhatsApp Us
                   </a>
-                  <a
-                    href="/"
-                    className="btn-outline justify-center"
-                  >
+                  <Link to="/#booking-form" className="btn-outline justify-center">
                     Book Online
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
 
             {/* Contact Form */}
-            <div className="bg-white rounded-xl shadow-elegant p-8">
+            <div className="rounded-3xl border border-border/70 bg-card p-5 text-card-foreground shadow-elegant sm:p-8">
               {isSubmitted ? (
                 <div className="text-center py-8">
-                  <div className="w-16 h-16 bg-success-green/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-success-green/10">
                     <CheckCircle className="h-8 w-8 text-success-green" />
                   </div>
-                  <h3 className="text-2xl font-bold text-luxury-navy mb-4">
+                  <h3 className="mb-4 font-display text-2xl font-semibold text-foreground">
                     Message Sent Successfully!
                   </h3>
-                  <p className="text-gray-600 mb-6">
+                  <p className="mb-6 text-muted-foreground">
                     Thank you for contacting us. We'll get back to you within 24 hours.
                   </p>
                   <button
@@ -224,10 +220,10 @@ export default function Contact() {
               ) : (
                 <>
                   <div className="mb-8">
-                    <h2 className="text-3xl font-bold text-luxury-navy mb-2">
+                    <h2 className="mb-2 font-display text-3xl font-semibold text-foreground">
                       Send us a Message
                     </h2>
-                    <p className="text-gray-600">
+                    <p className="text-sm leading-6 text-muted-foreground">
                       Fill out the form below and we'll respond as soon as possible
                     </p>
                   </div>
@@ -235,7 +231,7 @@ export default function Contact() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="name" className="mb-2 block text-sm font-semibold text-foreground">
                           Full Name *
                         </label>
                         <input
@@ -251,7 +247,7 @@ export default function Contact() {
                       </div>
 
                       <div>
-                        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="email" className="mb-2 block text-sm font-semibold text-foreground">
                           Email Address *
                         </label>
                         <input
@@ -269,7 +265,7 @@ export default function Contact() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="phone" className="mb-2 block text-sm font-semibold text-foreground">
                           Phone Number
                         </label>
                         <input
@@ -284,7 +280,7 @@ export default function Contact() {
                       </div>
 
                       <div>
-                        <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="subject" className="mb-2 block text-sm font-semibold text-foreground">
                           Subject
                         </label>
                         <select
@@ -306,7 +302,7 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                      <label htmlFor="message" className="mb-2 block text-sm font-semibold text-foreground">
                         Message *
                       </label>
                       <textarea
@@ -324,7 +320,7 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full btn-primary flex items-center justify-center gap-2"
+                      className="btn-primary min-h-12 w-full"
                     >
                       <Send className="h-5 w-5" />
                       {isSubmitting ? 'Sending...' : 'Send Message'}
@@ -338,19 +334,20 @@ export default function Contact() {
       </section>
 
       {/* Map Section */}
-      <section className="py-20 bg-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-luxury-navy mb-4">
+      <section className="bg-muted px-4 py-16 sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-10 text-center">
+            <p className="site-kicker mb-3">Visit MRS</p>
+            <h2 className="mb-4 font-display text-4xl font-semibold text-foreground">
               Find Us Here
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-sm text-muted-foreground sm:text-base">
               Located in the heart of Victoria Island, Lagos
             </p>
           </div>
 
-          <div className="bg-white rounded-xl shadow-card overflow-hidden">
-            <div className="aspect-w-16 aspect-h-9 h-96">
+          <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-card">
+            <div className="h-[320px] sm:h-[440px]">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.8397448506283!2d3.4277179!3d6.428847499999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103bf52b3b8e9aeb%3A0x4e5b1d1c9a2b8c3d!2s2%20Akin%20Adesola%20St%2C%20Victoria%20Island%2C%20Lagos%20101241%2C%20Lagos!5e0!3m2!1sen!2sng!4v1638360000000!5m2!1sen!2sng"
                 width="100%"
@@ -367,28 +364,22 @@ export default function Contact() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-luxury-navy text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6">
+      <section className="bg-secondary px-4 py-16 text-secondary-foreground sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="mb-6 font-display text-4xl sm:text-5xl">
             Book Your Car Hire in Lagos or Abuja Today
           </h2>
-          <p className="text-xl mb-8 text-gray-300">
+          <p className="mb-8 text-base leading-7 text-secondary-foreground/70 sm:text-lg">
             Don't wait — book your car rental in Lagos and Abuja today and discover why 
             MRS Car Rental is the most trusted car hire service in Nigeria.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/"
-              className="btn-primary"
-            >
+            <Link to="/#booking-form" className="btn-primary">
               Book Your Ride Now
-            </a>
-            <a
-              href="/inventory"
-              className="btn-secondary"
-            >
+            </Link>
+            <Link to="/inventory" className="btn-secondary btn-secondary-on-dark">
               View Our Fleet
-            </a>
+            </Link>
           </div>
         </div>
       </section>

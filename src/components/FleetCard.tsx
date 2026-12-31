@@ -6,6 +6,7 @@ interface FleetCardProps {
   description: string;
   features: string[];
   seats?: string;
+  years?: string;
   onBookNow: () => void;
 }
 
@@ -15,6 +16,7 @@ export default function FleetCard({
   description, 
   features, 
   seats,
+  years,
   onBookNow 
 }: FleetCardProps) {
   return (
@@ -35,6 +37,7 @@ export default function FleetCard({
       
       <div className="p-5 sm:p-6">
         <h3 className="mb-2 font-display text-2xl leading-tight text-foreground">{title}</h3>
+        {years && <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-primary">Model years · {years}</p>}
         <p className="mb-5 text-sm leading-6 text-muted-foreground">{description}</p>
         
         <div className="mb-6 flex flex-wrap gap-x-4 gap-y-2">

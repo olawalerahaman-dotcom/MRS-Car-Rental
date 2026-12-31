@@ -73,46 +73,46 @@ export default function PaymentStatus() {
         description="Check the status of your MRS Car Rental booking payment."
         path="/payment-status"
       />
-      <main className="min-h-[70vh] bg-luxury-cream py-16 px-4">
-        <div className="max-w-xl mx-auto bg-white rounded-xl shadow-elegant p-8 text-center">
+      <main className="min-h-[70vh] bg-background px-4 py-16 sm:py-24">
+        <div className="mx-auto max-w-2xl rounded-[2rem] border border-border/70 bg-card p-6 text-center text-card-foreground shadow-elegant sm:p-10">
           {error ? (
             <>
-              <XCircle className="h-14 w-14 text-destructive mx-auto mb-4" />
-              <h1 className="text-2xl font-bold text-luxury-navy mb-2">Payment status unavailable</h1>
-              <p className="text-gray-600 mb-6">{error}</p>
+              <XCircle className="mx-auto mb-4 h-14 w-14 text-destructive" />
+              <h1 className="mb-2 font-display text-3xl font-semibold text-foreground">Payment status unavailable</h1>
+              <p className="mb-6 text-muted-foreground">{error}</p>
             </>
           ) : paid ? (
             <>
-              <CheckCircle2 className="h-14 w-14 text-success-green mx-auto mb-4" />
-              <h1 className="text-2xl font-bold text-luxury-navy mb-2">Payment successful</h1>
-              <p className="text-gray-600 mb-6">
+              <CheckCircle2 className="mx-auto mb-4 h-14 w-14 text-success-green" />
+              <h1 className="mb-2 font-display text-3xl font-semibold text-foreground">Payment successful</h1>
+              <p className="mb-6 text-muted-foreground">
                 Your booking is confirmed. Our team will contact you shortly with your pickup details.
               </p>
             </>
           ) : pending ? (
             <>
               {checking ? (
-                <Loader2 className="h-14 w-14 text-luxury-navy mx-auto mb-4 animate-spin" />
+                <Loader2 className="mx-auto mb-4 h-14 w-14 animate-spin text-primary" />
               ) : (
-                <Clock className="h-14 w-14 text-luxury-navy mx-auto mb-4" />
+                <Clock className="mx-auto mb-4 h-14 w-14 text-primary" />
               )}
-              <h1 className="text-2xl font-bold text-luxury-navy mb-2">
+              <h1 className="mb-2 font-display text-3xl font-semibold text-foreground">
                 {checking ? 'Verifying your payment…' : 'Payment pending verification'}
               </h1>
-              <p className="text-gray-600 mb-6">
+              <p className="mb-6 text-muted-foreground">
                 We are confirming your payment with our payment provider. This usually takes a few moments. Your booking
                 is only confirmed once payment is verified - you do not need to pay again.
               </p>
             </>
           ) : (
             <>
-              <Loader2 className="h-14 w-14 text-luxury-navy mx-auto mb-4 animate-spin" />
-              <h1 className="text-2xl font-bold text-luxury-navy mb-2">Checking your payment…</h1>
+              <Loader2 className="mx-auto mb-4 h-14 w-14 animate-spin text-primary" />
+              <h1 className="mb-2 font-display text-3xl font-semibold text-foreground">Checking your payment…</h1>
             </>
           )}
 
           {status && (
-            <div className="bg-luxury-cream rounded-lg p-6 text-left text-sm space-y-2 mb-6">
+            <div className="mb-6 space-y-2 rounded-2xl border border-border/70 bg-muted p-5 text-left text-sm sm:p-6">
               <p><strong>Reference:</strong> {status.reference}</p>
               {status.car && <p><strong>Car:</strong> {status.car}</p>}
               {status.startDate && <p><strong>Dates:</strong> {status.startDate} to {status.endDate}</p>}

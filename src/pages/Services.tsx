@@ -1,66 +1,71 @@
-import { Plane, Heart, Building, Users, MapPin, Car, CheckCircle } from 'lucide-react';
+import { Plane, Heart, Building, Users, MapPin, Car, ArrowRight, BriefcaseBusiness, Luggage } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Seo from '@/components/Seo';
+import airportImage from '@/assets/service-airport-transfer.jpg';
+import corporateImage from '@/assets/service-corporate-travel.jpg';
+import familyImage from '@/assets/service-family-travel.jpg';
+import eventsImage from '@/assets/service-events.jpg';
+import vipImage from '@/assets/service-vip-transport.jpg';
+import coasterImage from '@/assets/coaster.jpg';
+import lagosImage from '@/assets/location-lagos.jpg';
+import abujaImage from '@/assets/location-abuja.jpg';
 
 const services = [
   {
     icon: Plane,
-    title: 'Airport Transfers',
-    description: 'Professional pickup and drop-off services to and from Lagos and Abuja airports. Meet and greet service available.',
-    features: ['Meet & Greet Service', 'Flight Monitoring', 'Comfortable Vehicles', '24/7 Availability'],
+    title: 'Airport pickup & drop-off',
+    description: 'Professional transfers to and from Murtala Muhammed International Airport in Lagos and Nnamdi Azikiwe International Airport in Abuja.',
+    image: airportImage,
+    imageAlt: 'Chauffeur meeting travellers beside an executive car at a Lagos airport',
   },
   {
-    icon: Heart,
-    title: 'Wedding Transportation',
-    description: 'Make your special day even more memorable with our luxury wedding transportation services for couples and guests.',
-    features: ['Luxury Vehicle Options', 'Decorated Vehicles', 'Professional Chauffeurs', 'Group Transportation'],
-  },
-  {
-    icon: Building,
-    title: 'Corporate Events',
-    description: 'Reliable transportation solutions for business meetings, conferences, and corporate events across Lagos and Abuja.',
-    features: ['Executive Vehicles', 'Professional Service', 'Flexible Scheduling', 'Corporate Rates'],
+    icon: BriefcaseBusiness,
+    title: 'Corporate & business travel',
+    description: 'Dependable transportation for executives, business meetings, conferences and corporate engagements.',
+    image: corporateImage,
+    imageAlt: 'Executive arriving at a modern Lagos office by car',
   },
   {
     icon: Users,
-    title: 'Group Transportation',
-    description: 'Comfortable group travel solutions with our Hiace and Coaster buses for events, tours, and group outings.',
-    features: ['14-32 Seater Options', 'Group Discounts', 'Event Coordination', 'Professional Drivers'],
+    title: 'Family & personal trips',
+    description: 'Comfortable transportation for family outings, private journeys and personal travel.',
+    image: familyImage,
+    imageAlt: 'Nigerian family preparing for a private journey beside an SUV',
   },
   {
-    icon: MapPin,
-    title: 'City Tours',
-    description: 'Explore Lagos and Abuja with our guided city tour services. Perfect for tourists and business visitors.',
-    features: ['Local Expertise', 'Flexible Itineraries', 'Tourist Destinations', 'Cultural Insights'],
+    icon: Heart,
+    title: 'Events & special occasions',
+    description: 'Chauffeur-driven vehicles for weddings, celebrations, parties, anniversaries and other special occasions.',
+    image: eventsImage,
+    imageAlt: 'Guests arriving for a Nigerian wedding beside a premium sedan',
+  },
+  {
+    icon: Luggage,
+    title: 'Group transportation',
+    description: 'Comfortable group movement for airport transfers, family outings, company trips and organised events.',
+    image: coasterImage,
+    imageAlt: 'Toyota Coaster bus available for group transportation',
   },
   {
     icon: Car,
-    title: 'Executive Travel',
-    description: 'Premium transportation for executives and VIPs requiring discretion, punctuality, and luxury service.',
-    features: ['Luxury Vehicles', 'Privacy & Discretion', 'Professional Service', 'VIP Treatment'],
+    title: 'VIP transportation',
+    description: 'Premium transportation solutions for VIP clients, executives and special guests.',
+    image: vipImage,
+    imageAlt: 'Discreet executive vehicles and chauffeur team outside a hotel',
+  },
+  {
+    icon: MapPin,
+    title: 'City travel',
+    description: 'Arrange private transport for visitors and residents moving around Lagos and Abuja.',
+    image: lagosImage,
+    imageAlt: 'Lagos city skyline and roadway at sunset',
   },
 ];
 
 const process = [
-  {
-    step: '1',
-    title: 'Book Your Service',
-    description: 'Contact us via phone, WhatsApp, or our online booking form to reserve your transportation.',
-  },
-  {
-    step: '2',
-    title: 'Confirmation',
-    description: 'We confirm your booking details and provide you with driver and vehicle information.',
-  },
-  {
-    step: '3',
-    title: 'Professional Service',
-    description: 'Our professional chauffeur arrives on time with a clean, comfortable vehicle.',
-  },
-  {
-    step: '4',
-    title: 'Safe Journey',
-    description: 'Enjoy a safe, comfortable journey to your destination with our experienced drivers.',
-  },
+  { step: '01', title: 'Share your plans', description: 'Choose a vehicle and send your itinerary through the existing booking form.' },
+  { step: '02', title: 'Coordinate with MRS', description: 'Our team will follow up to confirm the details of your journey.' },
+  { step: '03', title: 'Travel with comfort', description: 'Enjoy chauffeur-driven transportation arranged for your plans.' },
 ];
 
 const servicesJsonLd = {
@@ -70,7 +75,7 @@ const servicesJsonLd = {
   "provider": {
     "@type": "LocalBusiness",
     "name": "MRS Car Rental",
-    "url": "https://mrscarrental.lovable.app",
+    "url": "https://mrscarrental.com",
     "telephone": "+2348026149390",
     "areaServed": [
       { "@type": "City", "name": "Lagos" },
@@ -95,10 +100,6 @@ const servicesJsonLd = {
 };
 
 export default function Services() {
-  const scrollToContact = () => {
-    window.location.href = '/contact';
-  };
-
   return (
     <div className="min-h-screen pt-20">
       <Seo
@@ -108,175 +109,96 @@ export default function Services() {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }} />
       {/* Hero Section */}
-      <section className="py-20 bg-luxury-navy text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Car Hire <span className="text-luxury-gold">Services</span> in Lagos & Abuja
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
-              Comprehensive car rental in Lagos and Abuja — chauffeur-driven solutions for every occasion
-            </p>
+      <section className="bg-secondary px-4 py-16 text-secondary-foreground sm:px-6 sm:py-24 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="max-w-3xl">
+            <p className="site-kicker mb-4">MRS services · Lagos &amp; Abuja</p>
+            <h1 className="font-display text-5xl leading-tight sm:text-6xl">A better journey, whatever brings you here.</h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-secondary-foreground/70 sm:text-lg">Premium chauffeur-driven transport for airport arrivals, business travel, family plans, events and group journeys.</p>
+            <Link to="/#booking-form" className="btn-primary mt-8">Plan a journey <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-luxury-navy mb-4">
-              Our Car Hire & Rental Services
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              From airport transfers to special events, our car hire service in Lagos and Abuja 
-              provides reliable, professional transportation tailored to your needs.
-            </p>
+      <section className="bg-background px-4 py-16 sm:px-6 sm:py-24 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-10 max-w-2xl sm:mb-14">
+            <p className="site-kicker mb-3">Service, considered</p>
+            <h2 className="section-title">Made for the way you travel.</h2>
+            <p className="mt-4 text-base leading-7 text-muted-foreground">Select the service that fits your plans and continue through the existing MRS booking process.</p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <div key={index} className="bg-white rounded-xl shadow-card p-8 hover:shadow-elegant transition-shadow group">
-                <div className="w-16 h-16 bg-luxury-gold/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-luxury-gold/20 transition-colors">
-                  <service.icon className="h-8 w-8 text-luxury-gold" />
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {services.map((service) => (
+              <article key={service.title} className="service-card group">
+                <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                  <img src={service.image} alt={service.imageAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-x-0 bottom-0 h-20" style={{ background: 'linear-gradient(0deg, hsl(var(--secondary) / .55), transparent)' }} aria-hidden="true" />
+                  <span className="absolute bottom-4 left-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-secondary-foreground/20 bg-secondary/85 text-primary backdrop-blur"><service.icon className="h-5 w-5" /></span>
                 </div>
-                
-                <h3 className="text-2xl font-bold text-luxury-navy mb-4">
-                  {service.title}
-                </h3>
-                
-                <p className="text-gray-600 mb-6">
-                  {service.description}
-                </p>
-                
-                <ul className="space-y-2">
-                  {service.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center gap-2 text-sm text-gray-600">
-                      <CheckCircle className="h-4 w-4 text-luxury-gold flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <div className="p-5 sm:p-6">
+                  <h3 className="font-display text-2xl font-semibold text-foreground">{service.title}</h3>
+                  <p className="mt-3 min-h-[72px] text-sm leading-6 text-muted-foreground">{service.description}</p>
+                  <Link to="/#booking-form" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-foreground transition-colors hover:text-primary">Book This Service <ArrowRight className="h-4 w-4" /></Link>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-20 bg-luxury-cream">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-luxury-navy mb-4">
-              How It Works
-            </h2>
-            <p className="text-xl text-gray-600">
-              Simple steps to book and enjoy our premium transportation services
-            </p>
+      <section className="bg-muted px-4 py-16 sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-10 max-w-2xl">
+            <p className="site-kicker mb-3">How it works</p>
+            <h2 className="section-title">Simple from the first step.</h2>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {process.map((item, index) => (
-              <div key={index} className="text-center relative">
-                <div className="w-16 h-16 bg-luxury-gold rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">
+          <div className="grid gap-4 md:grid-cols-3">
+            {process.map((item) => (
+              <div key={item.step} className="relative rounded-2xl border border-border/70 bg-card p-6 sm:p-8">
+                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-full bg-accent text-sm font-extrabold text-accent-foreground">
                   {item.step}
                 </div>
-                <h3 className="text-xl font-semibold text-luxury-navy mb-4">
-                  {item.title}
-                </h3>
-                <p className="text-gray-600">
-                  {item.description}
-                </p>
-                
-                {/* Arrow for desktop */}
-                {index < process.length - 1 && (
-                  <div className="hidden md:block absolute top-8 left-full w-full">
-                    <div className="w-full h-0.5 bg-luxury-gold/30 relative">
-                      <div className="absolute right-0 top-1/2 transform -translate-y-1/2 w-2 h-2 bg-luxury-gold/30 rotate-45 translate-x-1/2"></div>
-                    </div>
-                  </div>
-                )}
+                <h3 className="font-display text-2xl font-semibold text-foreground">{item.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Service Areas */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-luxury-navy mb-4">
-              Car Hire Service Areas in Lagos & Abuja
-            </h2>
-            <p className="text-xl text-gray-600">
-              Our car rental covers Nigeria's major business and tourist destinations
-            </p>
+      <section className="bg-card px-4 py-16 sm:px-6 sm:py-24 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-10 max-w-2xl">
+            <p className="site-kicker mb-3">Across Nigeria</p>
+            <h2 className="section-title">Lagos, Abuja and beyond.</h2>
+            <p className="mt-4 text-base leading-7 text-muted-foreground">Interstate travel is welcome. Contact MRS to discuss your destination and itinerary.</p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div className="bg-white rounded-xl shadow-card p-8">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 bg-luxury-gold/10 rounded-lg flex items-center justify-center">
-                  <MapPin className="h-6 w-6 text-luxury-gold" />
+          <div className="grid gap-5 lg:grid-cols-2">
+            {[
+              { city: 'Lagos', places: 'Victoria Island · Ikoyi · Lekki · Ikeja · Lagos Mainland', image: lagosImage },
+              { city: 'Abuja', places: 'Maitama · Wuse · Asokoro · Garki · Abuja City Centre', image: abujaImage },
+            ].map((area) => (
+              <article key={area.city} className="group relative min-h-[340px] overflow-hidden rounded-[1.75rem] bg-secondary sm:min-h-[410px]">
+                <img src={area.image} alt={`${area.city} service area`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, hsl(var(--secondary) / .95), hsl(var(--secondary) / .08) 80%)' }} aria-hidden="true" />
+                <div className="absolute inset-x-0 bottom-0 p-6 text-secondary-foreground sm:p-8">
+                  <h3 className="font-display text-4xl sm:text-5xl">{area.city}</h3>
+                  <p className="mt-3 max-w-lg text-sm leading-6 text-secondary-foreground/80">{area.places}</p>
                 </div>
-                <h3 className="text-2xl font-bold text-luxury-navy">Lagos</h3>
-              </div>
-              <ul className="space-y-2 text-gray-600">
-                <li>• Lagos Airport (Murtala Muhammed International)</li>
-                <li>• Victoria Island</li>
-                <li>• Ikoyi</li>
-                <li>• Ikeja</li>
-                <li>• Lekki</li>
-                <li>• Mainland Lagos</li>
-                <li>• All major hotels and business districts</li>
-              </ul>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-card p-8">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 bg-luxury-gold/10 rounded-lg flex items-center justify-center">
-                  <MapPin className="h-6 w-6 text-luxury-gold" />
-                </div>
-                <h3 className="text-2xl font-bold text-luxury-navy">Abuja</h3>
-              </div>
-              <ul className="space-y-2 text-gray-600">
-                <li>• Nnamdi Azikiwe International Airport</li>
-                <li>• Abuja City Center</li>
-                <li>• Wuse</li>
-                <li>• Garki</li>
-                <li>• Maitama</li>
-                <li>• Asokoro</li>
-                <li>• All major hotels and government areas</li>
-              </ul>
-            </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-luxury-navy text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6">
-            Ready to Book Your Service?
-          </h2>
-          <p className="text-xl mb-8 text-gray-300">
-            Contact us today to discuss your transportation needs and receive 
-            a personalized quote for your journey.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/"
-              className="btn-primary"
-            >
-              Book Online
-            </a>
-            <button
-              onClick={scrollToContact}
-              className="btn-secondary"
-            >
-              Contact Us
-            </button>
+      <section className="bg-secondary px-4 py-16 text-center text-secondary-foreground sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto max-w-3xl">
+          <p className="site-kicker mb-3">Let’s plan your next trip</p>
+          <h2 className="font-display text-4xl sm:text-5xl">A service for the way you move.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-secondary-foreground/70 sm:text-base">Share your itinerary and the MRS team will help coordinate the right arrangement.</p>
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link to="/#booking-form" className="btn-primary">Book a service <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/contact" className="btn-secondary btn-secondary-on-dark">Contact MRS</Link>
           </div>
         </div>
       </section>
