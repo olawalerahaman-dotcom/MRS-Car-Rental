@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, MessageCircle, ChevronUp } from 'lucide-react';
+import { Menu, X, Phone, MessageCircle, ChevronUp, Car, MapPin, Tag } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import mrsLogo from '@/assets/mrs-logo.png';
 
@@ -11,9 +11,10 @@ interface LayoutProps {
 const navigation = [
   { name: 'Home', href: '/' },
   { name: 'About Us', href: '/about' },
-  { name: 'Services', href: '/services' },
   { name: 'Our Fleet', href: '/inventory' },
-  { name: 'FAQs', href: '/faqs' },
+  { name: 'Services', href: '/services' },
+  { name: 'Locations', href: '/#locations' },
+  { name: 'Offers', href: '/#offers' },
   { name: 'Contact', href: '/contact' },
 ];
 
@@ -22,6 +23,7 @@ export default function Layout({ children }: LayoutProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const location = useLocation();
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,40 +50,29 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className={cn(
-        "transition-all duration-300 z-50",
-        isScrolled 
-          ? "header-sticky" 
-          : "absolute top-0 left-0 right-0 bg-transparent text-white"
-      )}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-card focus:px-4 focus:py-2 focus:text-foreground">Skip to content</a>
+      <header className={cn(isScrolled || !isHome ? "header-sticky" : "header-home")}>
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="flex items-center justify-between gap-5 py-3">
             <div className="flex justify-start lg:w-0 lg:flex-1">
-              <Link to="/" className="flex items-center gap-3">
+              <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="MRS Car Rental home">
                 <img 
                   src={mrsLogo} 
                   alt="MRS Car Rental Logo" 
-                  className="h-10 w-auto"
+                  className="h-11 w-auto rounded-sm object-contain sm:h-12"
                 />
-                <span className="text-2xl font-bold">
-                  <span className="text-luxury-gold">MRS</span>{" "}
-                  <span className={isScrolled ? "text-luxury-navy" : "text-white"}>
-                    Car Rental
-                  </span>
-                </span>
               </Link>
             </div>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden md:flex space-x-8">
+            <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   to={item.href}
                   className={cn(
                     "nav-link",
-                    location.pathname === item.href && "active",
-                    !isScrolled && location.pathname !== item.href && "text-white hover:text-luxury-gold"
+                    location.pathname === item.href.split('#')[0] && item.href !== '/#locations' && item.href !== '/#offers' && "active",
+                    !isScrolled && isHome && "nav-link-on-dark"
                   )}
                 >
                   {item.name}
@@ -89,22 +80,17 @@ export default function Layout({ children }: LayoutProps) {
               ))}
             </nav>
 
-            <div className="hidden md:flex items-center justify-end md:flex-1 lg:w-0 space-x-4">
+            <div className="hidden items-center justify-end gap-3 xl:flex">
               <a
                 href="tel:+2348026149390"
-                className={cn(
-                  "flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors",
-                  isScrolled 
-                    ? "text-luxury-navy hover:text-luxury-gold" 
-                    : "text-white hover:text-luxury-gold"
-                )}
+                className={cn("inline-flex items-center gap-2 px-2 py-2 text-sm font-semibold transition-colors hover:text-primary", !isScrolled && isHome && "text-secondary-foreground")}
               >
                 <Phone className="h-4 w-4" />
-                <span className="hidden lg:inline">0802 614 9390</span>
+                <span>0802 614 9390</span>
               </a>
               <button
                 onClick={scrollToBookingForm}
-                className="btn-primary"
+                className="btn-primary px-5 py-2.5"
               >
                 Book Now
               </button>
@@ -115,8 +101,8 @@ export default function Layout({ children }: LayoutProps) {
               <button
                 type="button"
                 className={cn(
-                  "rounded-md p-2 inline-flex items-center justify-center transition-colors",
-                  isScrolled ? "text-luxury-navy" : "text-white"
+                  "focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors xl:hidden",
+                  isScrolled || !isHome ? "text-foreground hover:bg-muted" : "text-secondary-foreground hover:bg-secondary-foreground/10"
                 )}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -134,27 +120,31 @@ export default function Layout({ children }: LayoutProps) {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="absolute top-full left-0 w-full bg-white shadow-lg md:hidden z-50">
-            <div className="px-2 pt-2 pb-3 space-y-1">
+          <div className="absolute left-0 right-0 top-full z-50 border-t border-border/70 bg-card text-card-foreground shadow-elegant xl:hidden">
+            <nav aria-label="Mobile navigation" className="mx-auto max-w-[1440px] px-4 py-4 sm:px-6">
+              <div className="grid gap-1">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   to={item.href}
                   className={cn(
-                    "block px-3 py-2 rounded-md text-base font-medium transition-colors",
-                    location.pathname === item.href
-                      ? "text-luxury-gold bg-luxury-cream"
-                      : "text-luxury-navy hover:text-luxury-gold hover:bg-luxury-cream"
+                    "focus-ring flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-semibold transition-colors hover:bg-accent",
+                    location.pathname === item.href.split('#')[0] && item.href !== '/#locations' && item.href !== '/#offers' && "bg-accent text-accent-foreground"
                   )}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.name}
+                  {item.name === 'Our Fleet' && <Car className="h-4 w-4" aria-hidden="true" />}
+                  {item.name === 'Locations' && <MapPin className="h-4 w-4" aria-hidden="true" />}
+                  {item.name === 'Offers' && <Tag className="h-4 w-4" aria-hidden="true" />}
                 </Link>
               ))}
-              <div className="px-3 py-4 space-y-2">
+              <Link to="/faqs" className="focus-ring flex min-h-12 items-center rounded-xl px-4 text-base font-semibold text-muted-foreground hover:bg-accent hover:text-foreground" onClick={() => setMobileMenuOpen(false)}>FAQs</Link>
+              </div>
+              <div className="mt-4 grid gap-3 border-t border-border pt-4">
                 <a
                   href="tel:+2348026149390"
-                  className="flex items-center gap-2 text-luxury-navy hover:text-luxury-gold"
+                  className="flex min-h-12 items-center gap-2 px-4 font-semibold text-foreground hover:text-primary"
                 >
                   <Phone className="h-4 w-4" />
                   0802 614 9390
@@ -164,39 +154,35 @@ export default function Layout({ children }: LayoutProps) {
                     scrollToBookingForm();
                     setMobileMenuOpen(false);
                   }}
-                  className="btn-primary w-full"
+                  className="btn-primary min-h-12 w-full"
                 >
                   Book Now
                 </button>
               </div>
-            </div>
+            </nav>
           </div>
         )}
       </header>
 
       {/* Main Content */}
-      <main>{children}</main>
+      <main id="main-content">{children}</main>
 
       {/* Footer */}
-      <footer className="bg-luxury-navy text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center mb-4">
+      <footer className="bg-secondary text-secondary-foreground">
+        <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-4">
+            <div className="md:col-span-2">
+              <div className="mb-5 flex items-center gap-3">
                 <img 
                   src={mrsLogo} 
                   alt="MRS Car Rental Logo" 
-                  className="h-8 w-auto mr-3"
+                  className="h-12 w-auto rounded-sm object-contain"
                 />
-                <span className="text-2xl font-bold">
-                  <span className="text-luxury-gold">MRS</span> Car Rental
-                </span>
               </div>
-              <p className="text-gray-300 mb-4">
-                Lagos and Abuja's premier chauffeur-driven transportation company, 
-                providing luxury and reliable transport services 24/7.
+              <p className="max-w-lg text-sm leading-7 text-secondary-foreground/70 sm:text-base">
+                Premium car rental and chauffeur-driven transportation across Lagos, Abuja and beyond. Travel with comfort, care and confidence.
               </p>
-              <div className="flex space-x-4">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="https://wa.me/2348026149390"
                   className="whatsapp-btn"
@@ -232,13 +218,13 @@ export default function Layout({ children }: LayoutProps) {
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold mb-4 text-luxury-gold">Quick Links</h3>
-              <ul className="space-y-2">
-                {navigation.map((item) => (
+              <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-primary">Explore</h3>
+              <ul className="space-y-3 text-sm text-secondary-foreground/70">
+                {[...navigation, { name: 'FAQs', href: '/faqs' }].map((item) => (
                   <li key={item.name}>
                     <Link
                       to={item.href}
-                      className="text-gray-300 hover:text-luxury-gold transition-colors"
+                      className="transition-colors hover:text-secondary-foreground"
                     >
                       {item.name}
                     </Link>
@@ -248,25 +234,24 @@ export default function Layout({ children }: LayoutProps) {
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold mb-4 text-luxury-gold">Contact Info</h3>
-              <div className="space-y-2 text-gray-300">
-                <p>2 Akin Adesola St, Victoria Island</p>
-                <p>Lagos 101241, Lagos</p>
+              <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-primary">Contact</h3>
+              <div className="space-y-3 text-sm leading-6 text-secondary-foreground/70">
+                <p>2 Akin Adesola Street<br />Victoria Island, Lagos 101241, Nigeria</p>
                 <a
                   href="tel:+2348026149390"
-                  className="block hover:text-luxury-gold transition-colors"
+                  className="block transition-colors hover:text-secondary-foreground"
                 >
                   0802 614 9390
                 </a>
                 <a
                   href="tel:+2348033647423"
-                  className="block hover:text-luxury-gold transition-colors"
+                  className="block transition-colors hover:text-secondary-foreground"
                 >
                   0803 364 7423
                 </a>
                 <a
                   href="mailto:info@mrscarrental.com"
-                  className="block hover:text-luxury-gold transition-colors"
+                  className="block transition-colors hover:text-secondary-foreground"
                 >
                   info@mrscarrental.com
                 </a>
@@ -274,8 +259,9 @@ export default function Layout({ children }: LayoutProps) {
             </div>
           </div>
 
-          <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
-            <p>© 2025 MRS Car Rental. All rights reserved. | Premium chauffeur-driven transportation services in Lagos & Abuja.</p>
+          <div className="mt-12 flex flex-col gap-3 border-t border-secondary-foreground/15 pt-6 text-xs text-secondary-foreground/55 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} MRS Car Rental. All rights reserved.</p>
+            <p>Premium chauffeur-driven transportation in Lagos &amp; Abuja.</p>
           </div>
         </div>
       </footer>

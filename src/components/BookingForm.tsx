@@ -113,11 +113,6 @@ export default function BookingForm({ preselectedCarType }: BookingFormProps) {
     return days > 0 ? days : 0;
   })();
 
-  const estimatedTotal = selectedCar ? rentalDays * Number(selectedCar.daily_rate) : 0;
-
-  const formatNaira = (value: number) =>
-    new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(value);
-
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
@@ -237,13 +232,14 @@ export default function BookingForm({ preselectedCarType }: BookingFormProps) {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-elegant p-8">
+    <div className="booking-form-card">
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-luxury-navy mb-2">
+        <p className="site-kicker mb-3">Begin your journey</p>
+        <h2 className="font-display text-3xl font-semibold text-foreground mb-2 sm:text-4xl">
           Book Your Ride
         </h2>
-        <p className="text-gray-600">
-          Fill out the form below and we'll get back to you immediately
+        <p className="mx-auto max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
+          Share your trip details and our team will help coordinate the right vehicle and service.
         </p>
       </div>
 
@@ -360,7 +356,7 @@ export default function BookingForm({ preselectedCarType }: BookingFormProps) {
                 <option value="">{carsLoading ? 'Loading cars…' : 'Select a car'}</option>
                 {cars.map((car) => (
                   <option key={car.id} value={car.id}>
-                    {car.make} {car.model} ({car.year}) - {formatNaira(Number(car.daily_rate))}/day
+                    {car.make} {car.model} ({car.year})
                   </option>
                 ))}
               </select>
@@ -493,26 +489,19 @@ export default function BookingForm({ preselectedCarType }: BookingFormProps) {
 
         {/* Price summary (final amount is recalculated and verified on our server) */}
         {selectedCar && (
-          <div className="bg-luxury-cream rounded-lg p-6">
-            <h4 className="font-semibold text-luxury-navy mb-3">Rental Summary</h4>
+          <div className="rounded-2xl border border-border bg-muted p-5 sm:p-6">
+            <h4 className="mb-3 font-semibold text-foreground">Your selection</h4>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span>{selectedCar.make} {selectedCar.model}</span>
-                <span>{formatNaira(Number(selectedCar.daily_rate))}/day</span>
               </div>
               <div className="flex justify-between">
                 <span>Duration</span>
                 <span>{rentalDays > 0 ? `${rentalDays} day${rentalDays > 1 ? 's' : ''}` : 'Select your dates'}</span>
               </div>
-              {rentalDays > 0 && (
-                <div className="flex justify-between border-t border-luxury-navy/10 pt-2 text-base font-bold text-luxury-navy">
-                  <span>Total</span>
-                  <span>{formatNaira(estimatedTotal)}</span>
-                </div>
-              )}
             </div>
-            <p className="text-xs text-gray-500 mt-3">
-              The final amount is confirmed by our system before payment.
+            <p className="mt-3 text-xs leading-5 text-muted-foreground">
+              Our team will confirm the final details with you before payment.
             </p>
           </div>
         )}

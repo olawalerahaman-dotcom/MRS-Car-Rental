@@ -2,87 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-/* MRS Car Rental Design System - Professional Transportation Theme */
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 223 84% 5%;
-
+    --background: 40 15% 96%;
+    --foreground: 220 16% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 223 84% 5%;
-
+    --card-foreground: 220 16% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 223 84% 5%;
-
-    /* Professional warm gold and navy palette */
-    --primary: 33 85% 50%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 33 95% 65%;
-
-    --secondary: 223 44% 18%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-
-    --accent: 33 100% 95%;
-    --accent-foreground: 223 84% 5%;
-
-    --destructive: 0 84% 60%;
+    --popover-foreground: 220 16% 15%;
+    --primary: 37 83% 50%;
+    --primary-foreground: 221 51% 16%;
+    --primary-glow: 39 90% 61%;
+    --secondary: 221 51% 16%;
+    --secondary-foreground: 40 15% 96%;
+    --muted: 216 18% 96%;
+    --muted-foreground: 220 10% 42%;
+    --accent: 37 100% 93%;
+    --accent-foreground: 221 51% 16%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 33 85% 50%;
-
-    /* Custom brand colors */
-    --luxury-gold: 33 85% 50%;
-    --luxury-navy: 223 44% 18%;
-    --luxury-cream: 33 100% 98%;
-    --success-green: 142 76% 36%;
-    --warning-amber: 43 96% 56%;
-
-    /* Gradients */
+    --border: 220 14% 88%;
+    --input: 220 14% 88%;
+    --ring: 37 83% 50%;
+    --luxury-gold: 37 83% 50%;
+    --luxury-navy: 221 51% 16%;
+    --luxury-cream: 40 15% 96%;
+    --success-green: 145 48% 34%;
+    --warning-amber: 38 88% 48%;
     --gradient-primary: linear-gradient(135deg, hsl(var(--luxury-gold)), hsl(var(--primary-glow)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--luxury-navy) / 0.95), hsl(var(--luxury-navy) / 0.8));
-    --gradient-card: linear-gradient(145deg, hsl(var(--background)), hsl(var(--luxury-cream)));
-
-    /* Shadows */
-    --shadow-elegant: 0 10px 25px -5px hsl(var(--luxury-navy) / 0.1);
-    --shadow-card: 0 4px 12px -2px hsl(var(--luxury-navy) / 0.08);
-    --shadow-glow: 0 0 20px hsl(var(--luxury-gold) / 0.3);
-
-    /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-
-    --radius: 0.75rem;
+    --gradient-hero: linear-gradient(112deg, hsl(var(--luxury-navy)), hsl(var(--luxury-navy) / 0.92) 58%, hsl(var(--luxury-navy) / 0.45));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--luxury-cream)));
+    --shadow-elegant: 0 24px 70px -32px hsl(var(--luxury-navy) / 0.32);
+    --shadow-card: 0 10px 34px -22px hsl(var(--luxury-navy) / 0.28);
+    --shadow-glow: 0 0 24px hsl(var(--luxury-gold) / 0.24);
+    --transition-smooth: all 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
+    --radius: 1rem;
   }
 
   .dark {
-    --background: 223 84% 5%;
-    --foreground: 0 0% 98%;
-    --card: 223 84% 5%;
-    --card-foreground: 0 0% 98%;
-    --popover: 223 84% 5%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 33 95% 65%;
-    --primary-foreground: 223 84% 5%;
-    --secondary: 223 32% 15%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 223 32% 15%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 223 32% 15%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 223 32% 15%;
-    --input: 223 32% 15%;
-    --ring: 33 95% 65%;
-    --luxury-gold: 33 95% 65%;
-    --luxury-navy: 223 32% 15%;
-    --luxury-cream: 223 84% 5%;
+    --background: 221 38% 9%;
+    --foreground: 40 15% 96%;
+    --card: 221 34% 12%;
+    --card-foreground: 40 15% 96%;
+    --popover: 221 34% 12%;
+    --popover-foreground: 40 15% 96%;
+    --primary: 39 90% 61%;
+    --primary-foreground: 221 51% 12%;
+    --secondary: 221 34% 12%;
+    --secondary-foreground: 40 15% 96%;
+    --muted: 221 27% 16%;
+    --muted-foreground: 216 14% 72%;
+    --accent: 221 27% 18%;
+    --accent-foreground: 40 15% 96%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 221 22% 23%;
+    --input: 221 22% 23%;
+    --ring: 39 90% 61%;
+    --luxury-gold: 39 90% 61%;
+    --luxury-navy: 221 34% 12%;
+    --luxury-cream: 221 38% 9%;
+    --success-green: 145 48% 40%;
+    --warning-amber: 38 88% 56%;
   }
 }
 
@@ -93,107 +74,146 @@
 
   body {
     @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01" on;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.24);
+    color: hsl(var(--foreground));
   }
 }
 
 @layer components {
-  /* Hero Section */
   .hero-section {
-    @apply bg-gradient-to-br from-luxury-navy via-luxury-navy to-secondary;
-    @apply text-white min-h-screen flex items-center relative overflow-hidden;
+    @apply relative flex min-h-[720px] items-center overflow-hidden bg-secondary text-secondary-foreground;
+    min-height: min(900px, 92svh);
   }
 
   .hero-overlay {
-    @apply absolute inset-0 bg-gradient-to-r from-luxury-navy/90 to-transparent;
+    @apply absolute inset-0;
+    background: var(--gradient-hero);
   }
 
-  /* Buttons */
   .btn-primary {
-    @apply bg-luxury-gold hover:bg-primary-glow text-white font-semibold px-8 py-4 rounded-lg;
-    @apply shadow-lg hover:shadow-glow transform hover:scale-105 transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
   }
 
   .btn-secondary {
-    @apply bg-white/10 hover:bg-white/20 text-white border-2 border-white/30 hover:border-white/50;
-    @apply font-semibold px-8 py-4 rounded-lg backdrop-blur-sm transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-6 py-3 font-semibold text-foreground transition-all duration-300 hover:border-primary/60 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary-on-dark {
+    @apply border-secondary-foreground/30 bg-secondary-foreground/10 text-secondary-foreground hover:bg-secondary-foreground/15;
   }
 
   .btn-outline {
-    @apply border-2 border-luxury-gold text-luxury-gold hover:bg-luxury-gold hover:text-white;
-    @apply font-semibold px-6 py-3 rounded-lg transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary/60 bg-transparent px-6 py-3 font-semibold text-foreground transition-all duration-300 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
   }
 
-  /* Cards */
   .fleet-card {
-    @apply bg-card rounded-xl shadow-card hover:shadow-elegant;
-    @apply transform hover:scale-105 transition-all duration-300 overflow-hidden;
+    @apply overflow-hidden rounded-2xl border border-border/70 bg-card text-card-foreground shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-elegant;
   }
 
   .testimonial-card {
-    @apply bg-gradient-to-br from-white to-luxury-cream p-6 rounded-xl shadow-card;
-    @apply border border-luxury-gold/20 transform hover:scale-105 transition-all duration-300;
+    @apply h-full rounded-2xl border border-border/70 bg-card p-6 text-card-foreground shadow-card;
   }
 
-  /* Form Styles */
   .form-input {
-    @apply w-full px-4 py-3 rounded-lg border border-input bg-background;
-    @apply focus:ring-2 focus:ring-luxury-gold focus:border-luxury-gold transition-colors;
+    @apply w-full rounded-xl border border-input bg-background px-4 py-3.5 text-foreground outline-none transition-all placeholder:text-muted-foreground/75 focus:border-primary focus:ring-2 focus:ring-ring/20;
   }
 
   .form-select {
-    @apply w-full px-4 py-3 rounded-lg border border-input bg-background;
-    @apply focus:ring-2 focus:ring-luxury-gold focus:border-luxury-gold transition-colors appearance-none;
+    @apply w-full appearance-none rounded-xl border border-input bg-background px-4 py-3.5 text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-ring/20;
   }
 
-  /* Navigation */
   .nav-link {
-    @apply text-foreground hover:text-luxury-gold transition-colors duration-200 font-medium;
-    @apply relative after:content-[''] after:absolute after:w-full after:h-0.5;
-    @apply after:bg-luxury-gold after:left-0 after:-bottom-1 after:scale-x-0;
-    @apply after:transition-transform after:duration-300 hover:after:scale-x-100;
+    @apply relative font-medium text-foreground/75 transition-colors duration-200 hover:text-primary;
+  }
+
+  .nav-link::after {
+    @apply absolute -bottom-2 left-0 h-0.5 w-full origin-left scale-x-0 bg-primary transition-transform duration-300 content-[''];
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply scale-x-100;
+  }
+
+  .nav-link-on-dark {
+    @apply text-secondary-foreground/80 hover:text-secondary-foreground;
   }
 
   .nav-link.active {
-    @apply text-luxury-gold after:scale-x-100;
+    @apply text-primary;
   }
 
-  /* Sticky Header */
   .header-sticky {
-    @apply fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm;
-    @apply transition-all duration-300;
+    @apply fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-card/95 text-foreground shadow-card backdrop-blur-xl transition-all duration-300;
   }
 
-  /* Back to Top */
-  .back-to-top {
-    @apply fixed bottom-8 right-8 z-40 bg-luxury-gold hover:bg-primary-glow;
-    @apply text-white p-3 rounded-full shadow-lg hover:shadow-glow;
-    @apply transform hover:scale-110 transition-all duration-300;
+  .header-home {
+    @apply fixed inset-x-0 top-0 z-50 border-b border-secondary-foreground/10 bg-secondary/30 text-secondary-foreground backdrop-blur-md transition-all duration-300;
   }
 
-  /* WhatsApp Button */
+  .site-kicker {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-primary;
+  }
+
+  .section-title {
+    @apply font-display text-4xl leading-tight tracking-tight text-foreground md:text-5xl;
+  }
+
+  .booking-form-card {
+    @apply rounded-3xl border border-border/70 bg-card p-5 text-card-foreground shadow-elegant sm:p-8 lg:p-10;
+  }
+
+  .service-card {
+    @apply overflow-hidden rounded-2xl border border-border/70 bg-card text-card-foreground shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-elegant;
+  }
+
   .whatsapp-btn {
-    @apply bg-success-green hover:bg-success-green/90 text-white;
-    @apply flex items-center gap-2 px-6 py-3 rounded-lg font-semibold;
-    @apply shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold text-secondary-foreground transition-all duration-300;
+    background: hsl(var(--success-green));
   }
 
-  /* Social Media Buttons */
   .social-btn {
-    @apply bg-white/10 hover:bg-white/20 text-white;
-    @apply flex items-center justify-center w-10 h-10 rounded-lg;
-    @apply transition-all duration-300 hover:scale-110;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-secondary-foreground/20 bg-secondary-foreground/10 text-secondary-foreground transition-all duration-300 hover:bg-secondary-foreground/20;
   }
 
-  /* Status Badges */
+  .back-to-top {
+    @apply fixed bottom-5 right-5 z-40 rounded-full bg-primary p-3 text-primary-foreground shadow-elegant transition-all duration-300 hover:-translate-y-1 hover:shadow-glow sm:bottom-8 sm:right-8;
+  }
+
   .badge-success {
-    @apply bg-success-green/10 text-success-green px-3 py-1 rounded-full text-sm font-medium;
+    @apply rounded-full bg-success-green/10 px-3 py-1 text-sm font-medium text-success-green;
   }
 
   .badge-warning {
-    @apply bg-warning-amber/10 text-warning-amber px-3 py-1 rounded-full text-sm font-medium;
+    @apply rounded-full bg-warning-amber/10 px-3 py-1 text-sm font-medium text-warning-amber;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  .marquee-track:hover,
+  .marquee-track:focus-within {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
